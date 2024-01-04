@@ -65,7 +65,7 @@ img width="1231" alt="image" src="https://github.com/kanseiu/doc/assets/26081934
 
 > 如果可以连接外网，看看是否安装了 chrony，安装了以后可以自动同步网络时间
 
-### 4、修改limits.conf（observer节点）
+### 4、配置limits.conf（中控机 + observer节点）
 
 ```
 # sudo vim /etc/security/limits.conf
@@ -83,11 +83,66 @@ root hard nofile 655350
 * soft core unlimited
 * hard core unlimited
 ```
+> 退出当前会话，ulimit -a验证是否生效
 
+> 查看 /etc/security/limits.d/20-nproc.conf 文件中是否存在 nproc 的配置，若存在需同步修改该文件中 nproc 的值
 
+### 5、配置 /etc/sysctl.conf（中控机 + observer节点）
 
+```
+sudo vim /etc/sysctl.conf
 
+# 新增或修改以下内容
 
+fs.aio-max-nr=1048576 # 修改内核异步 I/O 限制
+net.core.somaxconn = 2048 # Socket 监听队列的最大长度，频繁建立连接需要调大该值
+net.core.netdev_max_backlog = 10000 # 协议栈处理的缓冲队列长度，设置的过小有可能造成丢包   
+net.core.rmem_default = 16777216 # 接收缓冲区队列的默认长度
+net.core.wmem_default = 16777216 # 发送缓冲区队列的默认长度
+net.core.rmem_max = 16777216 # 接收缓冲区队列的最大长度
+net.core.wmem_max = 16777216 # 发送缓冲区队列的最大长度
+
+net.ipv4.tcp_rmem = 4096 87380 16777216 # Socket 接收缓冲区的大小，分别为最小值、默认值、最大值
+net.ipv4.tcp_wmem = 4096 65536 16777216 # Socket 发送缓冲区的大小，分别为最小值、默认值、最大值
+net.ipv4.tcp_max_syn_backlog = 16384 # 处于 SYN_RECVD 状态的连接数
+net.ipv4.tcp_fin_timeout = 15 # Socket 主动断开之后 FIN-WAIT-2 状态的持续时间
+net.ipv4.tcp_max_syn_backlog = 16384
+net.ipv4.tcp_tw_reuse = 1 # 允许重用处于 TIME WAIT 状态的 Socket
+net.ipv4.tcp_tw_recycle = 1
+net.ipv4.tcp_slow_start_after_idle=0 # 禁止 TCP 连接从 Idle 状态的慢启动，降低某些情况的网络延迟
+
+vm.swappiness = 0 # 优先使用物理内存
+vm.min_free_kbytes = 2097152
+vm.max_map_count=655360
+fs.file-max=6573688
+
+# 系统内核dump日志存储目录，结合具体使用修改目录位置
+kernel.core_pattern = /home/admin/core-dump/core-%e-%p-%t
+```
+
+### 6、关闭防火墙和SELinux（中控机 + observer节点）
+
+```
+# 关闭防火墙
+sudo systemctl status firewalld
+sudo systemctl disable firewalld
+sudo systemctl stop firewalld
+
+# 关闭SELinux
+sudo vim /etc/selinux/config
+
+# 将以下内容改为 disabled
+SELINUX=disabled
+
+# 查看 SELinux 状态
+sudo sestatus
+
+# 重启
+```
+
+### 7、手动关闭透明大页
+
+> echo never > /sys/kernel/mm/redhat_transparent_hugepage/enabled
 
 
 # OBD白屏安装单机版OB-CE4.2.1
