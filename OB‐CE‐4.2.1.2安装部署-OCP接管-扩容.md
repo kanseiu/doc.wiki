@@ -145,10 +145,21 @@ sudo sestatus
 > echo never > /sys/kernel/mm/redhat_transparent_hugepage/enabled
 
 
-# OBD白屏安装单机版OB-CE4.2.1
+# OBD白屏部署单机版OB-CE4.2.1
 
-## 1、
+## 1、软件部署规划
 
+> 192.168.0.220（以下简称220）中控机上安装OBD，并通过OBD在192.168.0.221（以下简称221）上部署单机版OB
+
+> 虽然应用可直连OB，但考虑到后续扩容的需求，因此在220上同时安装OBProxy，应用连接OBProxy，这样后续可在用户无感知的情况下扩容
+
+| IP | 部署内容 |
+|--|--|
+| 192.168.0.220 | OBD |
+| 192.168.0.220 | OBProxy |
+| 192.168.0.221 | OB数据库 |
+
+2、
 
 
 
