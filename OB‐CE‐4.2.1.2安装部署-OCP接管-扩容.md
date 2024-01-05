@@ -29,9 +29,20 @@ img width="1231" alt="image" src="https://github.com/kanseiu/doc/assets/26081934
 
 > observer节点是400G磁盘空间，其中/home的磁盘空间剩余330G，则OB的全部数据都放在/home中
 
-> 另，需要预留10%的空间给OB运行日志和操作系统，因此可分给OB的磁盘空间大约300G
+> OB运行时的磁盘空间占用大致分为3部分：数据 + redolog + 运行日志
+
+> 其中 运行日志大致分为4个种类，每种日志的每个文件最大为256M，若每种日志最大保留10个文件，且开启enable_syslog_wf，则运行日志最大占用磁盘空间为 4 * 10 * 2 * 256M = 20G
+
+> 另，需要预留部分空间给操作系统的其进程，因此可分给OB的磁盘空间大约300G
 
 > 因为没有其他磁盘，所以OB的data和redolog都放在一起，空间比例按照2:1分配，因此为data分配200G，log分配100G
+
+| 磁盘占用项 | 数值 |
+|--|--|
+| 数据库运行日志 | 20G |
+| 数据库数据 | 200G |
+| redolog | 100G |
+
 
 ## 四、操作系统配置
 
@@ -52,7 +63,9 @@ img width="1231" alt="image" src="https://github.com/kanseiu/doc/assets/26081934
 
 # vim /etc/sudoers
 	
-# 添加以下内容：admin		ALL=(ALL)       NOPASSWD: ALL
+# 添加以下内容：
+
+# admin		ALL=(ALL)       NOPASSWD: ALL
 ```
 
 ### 2、上传OceanBase All in One安装包到服务器（中控机）
@@ -159,7 +172,9 @@ sudo sestatus
 | 192.168.0.220 | OBProxy |
 | 192.168.0.221 | OB数据库 |
 
-2、
+## 2、解压、安装OBD、启动OBD WEB
+
+> 
 
 
 
