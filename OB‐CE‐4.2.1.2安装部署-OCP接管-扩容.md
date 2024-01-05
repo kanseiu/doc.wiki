@@ -174,7 +174,31 @@ sudo sestatus
 
 ## 2、解压、安装OBD、启动OBD WEB
 
-> 因为OBD白屏安装界面的说明和导航都十分完善清晰，所以不在此赘述，仅展示预检查后的配置
+> 解压、安装OBD
+
+```
+# su admin
+
+# cd install
+
+# tar -xzf oceanbase-all-in-one-*.tar.gz && rm -rf oceanbase-all-in-one-*.tar.gz
+
+# cd oceanbase-all-in-one/bin/
+
+# ./install.sh
+
+# echo "source ~/.oceanbase-all-in-one/bin/env.sh" >> ~/.bashrc
+```
+<img width="644" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/6ab39fb5-817a-4563-8940-a74d50b93853">
+
+> 启动 OBD WEB
+<img width="617" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/540d5117-05d8-42fe-a467-8e438d333e51">
+
+> 访问白屏安装页面
+<img width="1304" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/73b4f36f-3885-4487-bae2-a66bff650ccb">
+
+<img width="1301" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/4062b5b3-6211-4a10-9ba2-e54e769168bc">
+
 
 ## 3、连接OBProxy、创建租户
 
