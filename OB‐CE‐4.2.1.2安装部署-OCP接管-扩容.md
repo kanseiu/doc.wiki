@@ -199,8 +199,94 @@ sudo sestatus
 
 <img width="1301" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/4062b5b3-6211-4a10-9ba2-e54e769168bc">
 
+<img width="1161" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/48b98b6f-e22d-47b3-aab8-806ce272b77e">
+
+> 安装成功，查询集群状态
+<img width="743" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/45a15bd2-189f-4dee-93ac-992bf51767bc">
+
 
 ## 3、连接OBProxy、创建租户
+
+> 查询数据库版本
+<img width="426" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/7351c8fe-129a-4f06-a467-e889efe9a568">
+
+> 查询集群资源
+<img width="1155" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/1f0e8c8d-5d6b-44f0-a681-fd0c7768ba0c">
+
+> 因为是新创建的数据库，且只需要一个用户租户，所以直接根据集群剩余资源创建 RESOURCE UNIT、RESOURCE POOL和TENANT即可
+
+> 创建资源单元
+
+`CREATE RESOURCE UNIT test_unit_config MEMORY_SIZE = '14G', MAX_CPU = 13, MIN_CPU = 13, LOG_DISK_SIZE = '90G', IOPS_WEIGHT = 1;`
+
+> 创建资源池
+
+`CREATE RESOURCE POOL test_pool_01 UNIT='test_unit_config', UNIT_NUM=1, ZONE_LIST=('zone1');`
+
+> 创建租户
+
+`CREATE TENANT obtest PRIMARY_ZONE='zone1', RESOURCE_POOL_LIST=('test_pool_01') set OB_TCP_INVITED_NODES='%', ob_compatibility_mode='mysql';`
+
+> 查询创建好的租户
+<img width="1297" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/af5da963-3a02-4fc5-8e07-a38e1f90d149">
+
+## 4、部分参数调整
+
+> 在SYS租户上，查询并设置一些配置项
+
+```
+# 限制打印程序日志的带宽
+SHOW PARAMETERS LIKE '%syslog_io_bandwidth_limit%';
+ALTER SYSTEM SET syslog_io_bandwidth_limit = '10M';
+
+# 事务执行时间超过一定的阈值，打印 slow trans 日志
+SHOW PARAMETERS LIKE '%trace_log_slow_query_watermark%';
+ALTER SYSTEM SET trace_log_slow_query_watermark = '10s';
+```
+
+> 登录新创建的租户（obtest），查询并设置一些系统变量
+
+```
+# 设置 SQL 最大执行时间（微秒）
+SHOW variables LIKE '%ob_query_timeout%';
+SET GLOBAL ob_query_timeout = 7200000000;
+
+# 设置最大网络包大小
+SHOW variables LIKE '%max_allowed_packet%';
+SET GLOBAL max_allowed_packet = 41943040;
+
+# 用于 SQL 执行的租户内存百分比限制
+SHOW VARIABLES LIKE '%ob_sql_work_area_percentage%';
+SET GLOBAL ob_sql_work_area_percentage = 10;
+```
+
+> 以上系统变量设置完成后，重新开启会话即可查询到生效后到系统变量
+
+## 5、修改obtest租户的密码
+
+> 租户创建完成后，默认的root用户没有密码
+
+> 登录 root@obtest 修改密码
+
+`ALTER USER root IDENTIFIED BY '密码';`
+
+# TPCC性能测试
+
+> 使用obd做tpcc测试，测试流程参考官网
+
+> https://www.oceanbase.com/docs/common-oceanbase-database-cn-1000000000218148
+
+> 测试命令如下
+
+```
+obd test tpcc distributedob \
+--tenant=obtest --user=root --password=密码 --database=test \
+--warehouses=10 \
+--run-mins=10 \
+--optimization=1 \
+--tmp-dir=/home/admin/tpcc/tmp
+```
+> 测试结果如下
 
 
 
