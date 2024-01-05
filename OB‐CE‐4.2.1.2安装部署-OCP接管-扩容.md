@@ -287,6 +287,7 @@ obd test tpcc distributedob \
 --tmp-dir=/home/admin/tpcc/tmp
 ```
 > 测试结果如下
+<img width="780" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/4c72015c-8bb5-4594-a65f-880ad8deac63">
 
 > 中控机负载
 <img width="1439" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/b8e99ed1-d80d-4c32-ba6f-1274477b9003">
