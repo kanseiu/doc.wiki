@@ -288,5 +288,12 @@ obd test tpcc distributedob \
 ```
 > 测试结果如下
 
+> 中控机负载
+<img width="1439" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/b8e99ed1-d80d-4c32-ba6f-1274477b9003">
+
+> observer负载
+<img width="1440" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/0fe4ab9e-012b-4fd5-b159-fb09d3744d04">
+
+
 
 
