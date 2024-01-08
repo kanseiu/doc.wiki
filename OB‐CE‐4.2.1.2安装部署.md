@@ -389,4 +389,6 @@ chown -R admin:admin /data
 
 <img width="1328" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/74295005-1b6f-4990-ac18-2e841c216945">
 
+<img width="1330" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/6bf504aa-5c12-4549-9685-a553f7855b56">
+
 
