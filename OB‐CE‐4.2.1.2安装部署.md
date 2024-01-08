@@ -311,9 +311,24 @@ obd test tpcc distributedob \
 
 > 在准备工作——服务器准备中，已经安装好了2台虚拟机 192.166.0.87 和 192.166.0.89，用来部署OCP相关服务，部署完成后，将接管部署在 192.168.0.221 上的OB
 
-## 一、软件准备
+## 一、用户准备
 
-> 去
+> 参考准备工作——操作系统配置——创建admin用户
+
+## 二、软件准备
+
+> 参考：https://www.oceanbase.com/docs/common-ocp-1000000000368848
+
+> 将OCP安装包，上传到 192.166.0.87，并解压安装
+
+## 二、启动OBD WEB，白屏安装OCP
+
+<img width="1198" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/4c8f96ff-d83c-4abc-b4c1-ce839ec80ffc">
+
+<img width="1189" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/f0314777-7391-4d8b-a148-736c8586f412">
+
+<img width="1189" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/30456a2f-f677-4ccb-92e6-3598f09080d0">
+
 
 
 
