@@ -9,8 +9,8 @@
 | observer | CentOS Linux release 7.9.2009 | 16 core | 25G | 400G 1VDA 机械 | 192.168.0.223 | 虚拟机 |
 | observer | CentOS Linux release 7.9.2009 | 16 core | 25G | 400G 1VDA 机械 | 192.168.0.224 | 虚拟机 |
 | backup | CentOS Linux release 7.9.2009 | 4 core | 8G | 400G 1VDA 机械 | 192.168.0.222 | 虚拟机 |
-| OCP-Server | CentOS Linux release 7.9.2009 | 6 core | 30G | 400G 1VDA 机械 | 192.166.0.87 | 虚拟机 |
-| MetaDB + MonitorDB | CentOS Linux release 7.9.2009 | 16 core | 30G | 400G 1VDA 机械 | 192.166.0.89 | 虚拟机 |
+| OCP-Server | Kylin Linux Advanced Server release V10 (Lance) | 6 core | 30G | 400G 1VDA 机械 | 192.166.0.87 | 虚拟机 |
+| MetaDB + MonitorDB | Kylin Linux Advanced Server release V10 (Lance) | 16 core | 30G | 400G 1VDA 机械 | 192.166.0.89 | 虚拟机 |
 
 ## 二、软件准备
 
@@ -351,4 +351,7 @@ chown -R admin:admin /data
 
 <img width="1092" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/b2e04525-360e-4287-8183-41cd3eadb2aa">
 
+<img width="1084" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/8b8b3aa1-98e2-4fba-b31e-f451db3c0626">
+
+<img width="1328" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/08899e73-5d6e-4d6f-90e2-7c377d68b168">
 
