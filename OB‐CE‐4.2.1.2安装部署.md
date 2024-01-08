@@ -319,9 +319,21 @@ obd test tpcc distributedob \
 
 > 参考：https://www.oceanbase.com/docs/common-ocp-1000000000368848
 
-> 将OCP安装包，上传到 192.166.0.87，并解压安装
+> 将OCP安装包，上传到 192.166.0.87 的某个目录
 
-## 二、启动OBD WEB，白屏安装OCP
+> 确保已经安装好JDK1.8，并要求构建版本号至少需为161
+
+<img width="465" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/bb7f1d45-b8c0-4a0d-9d38-67d6b9ac1ec3">
+
+## 三、目录准备
+
+```
+mkdir /data
+
+chown -R admin:admin /data
+```
+
+## 四、启动OBD WEB，白屏安装OCP
 
 <img width="1198" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/4c8f96ff-d83c-4abc-b4c1-ce839ec80ffc">
 
@@ -329,6 +341,14 @@ obd test tpcc distributedob \
 
 <img width="1189" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/30456a2f-f677-4ccb-92e6-3598f09080d0">
 
+<img width="1167" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/caf1835d-4a8c-4409-9048-4c588d2846ac">
 
+<img width="1036" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/7de03f41-f40b-4d0b-a78f-f1053216e821">
+
+<img width="1085" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/5651b265-3ae2-4406-b32e-c0f6df1d4009">
+
+<img width="1105" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/3dd264f4-4585-4228-98f5-d9092bf148af">
+
+<img width="1092" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/b2e04525-360e-4287-8183-41cd3eadb2aa">
 
 
