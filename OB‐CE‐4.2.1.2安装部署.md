@@ -4,11 +4,13 @@
 
 | 用途 | OS | CPU | 内存 | 磁盘 | IP | 备注 |
 |--|--|--|--|--|--|--|
-| 中控机，部署OBD和OCP Express | CentOS Linux release 7.9.2009 | 8 core | 15G | 400G 1VDA 机械 | 192.168.0.220 | 虚拟机 |
+| 中控机，部署OBD | CentOS Linux release 7.9.2009 | 8 core | 15G | 400G 1VDA 机械 | 192.168.0.220 | 虚拟机 |
 | observer | CentOS Linux release 7.9.2009 | 16 core | 25G | 400G 1VDA 机械 | 192.168.0.221 | 虚拟机 |
 | observer | CentOS Linux release 7.9.2009 | 16 core | 25G | 400G 1VDA 机械 | 192.168.0.223 | 虚拟机 |
 | observer | CentOS Linux release 7.9.2009 | 16 core | 25G | 400G 1VDA 机械 | 192.168.0.224 | 虚拟机 |
 | backup | CentOS Linux release 7.9.2009 | 4 core | 8G | 400G 1VDA 机械 | 192.168.0.222 | 虚拟机 |
+| OCP-Server | CentOS Linux release 7.9.2009 | 6 core | 30G | 400G 1VDA 机械 | 192.166.0.87 | 虚拟机 |
+| MetaDB + MonitorDB | CentOS Linux release 7.9.2009 | 16 core | 30G | 400G 1VDA 机械 | 192.166.0.89 | 虚拟机 |
 
 ## 二、软件准备
 
@@ -23,7 +25,7 @@
 
 ### 1、内存
 
-> observer节点是25G内存，预留3G给操作系统，剩余22G可分给OB
+> observer节点是25G内存，预留2G给操作系统，剩余23G可分给OB
 
 ### 2、磁盘
 
@@ -35,7 +37,7 @@
 
 > 另，需要预留部分空间给操作系统的其进程，因此可分给OB的磁盘空间大约300G
 
-> 因为没有其他磁盘，所以OB的data和redolog都放在一起，空间比例按照2:1分配，因此为data分配200G，log分配100G
+> 因为没有其他磁盘，所以OB的data和redolog都放在一起，空间比例按照2:1分配，因此为data分配200G，log分配100G（不小于分配给OB内存的3倍）
 
 | 磁盘占用项 | 数值 |
 |--|--|
@@ -157,8 +159,6 @@ sudo sestatus
 
 > echo never > /sys/kernel/mm/redhat_transparent_hugepage/enabled
 
-### 8、配置安装Java8环境（中控机）
-
 # OBD白屏部署单机版OB-CE4.2.1
 
 ## 1、软件部署规划
@@ -198,14 +198,22 @@ sudo sestatus
 > 访问白屏安装页面
 <img width="1304" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/73b4f36f-3885-4487-bae2-a66bff650ccb">
 
-<img width="1301" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/4062b5b3-6211-4a10-9ba2-e54e769168bc">
+<img width="1231" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/9c6e8ae4-931f-47e8-b364-0043609c1928">
 
-<img width="1114" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/ce8c149c-3a6a-4176-8b09-7749fc85b0d0">
+<img width="1074" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/fafe4157-c896-4566-98d5-1c31ffd06194">
 
-<img width="1192" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/5af8a7fe-1cb8-421b-afad-9d30e7fddd72">
+<img width="1001" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/c0371172-8016-4f04-a688-d8d75d2e0520">
+
+<img width="932" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/d15b4c80-85eb-4ff1-99fe-15b1b5a773b0">
+
+> 注意，部署过程中，如果log和data在一个磁盘上，则会报警，但不影响安装，如下
+
+<img width="1149" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/fef50010-2527-4366-af13-953afdeff5d9">
+
+<img width="1027" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/651c8482-d32c-414c-b328-9a07b2e818f3">
 
 > 安装成功，查询集群状态
-<img width="759" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/e55ba3c4-aa7c-4983-9b35-18e7ac02f7cf">
+<img width="748" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/e256e070-101e-4e7b-8d50-47784c79a97d">
 
 
 ## 3、连接OBProxy、创建租户
@@ -299,7 +307,13 @@ obd test tpcc distributedob \
 <img width="1440" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/0fe4ab9e-012b-4fd5-b159-fb09d3744d04">
 
 
+# 部署OCP4.2.1
 
+> 在准备工作——服务器准备中，已经安装好了2台虚拟机 192.166.0.87 和 192.166.0.89，用来部署OCP相关服务，部署完成后，将接管部署在 192.168.0.221 上的OB
+
+## 一、软件准备
+
+> 去
 
 
 
