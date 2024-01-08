@@ -365,4 +365,28 @@ chown -R admin:admin /data
 
 <img width="1309" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/722b5382-7e7f-4f84-a098-2e15f2bc8321">
 
+# 使用OCP4.2.1接管OB4.2.1
+
+## 一、打开OceanBase云平台
+
+> 其中 proxyro 的密码，可在待被接管集群的OBD部署主机上，通过 obd cluster edit-config <集群名称> 中查到，属性为：observer_sys_password
+
+<img width="1241" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/b1f11897-ac6d-4926-88a9-19450b3084a0">
+
+> 新建机型，按照要求输入
+
+<img width="1134" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/d4dc3de9-bdf1-4665-9221-d5075bde6549">
+
+> 选择凭据中，新增一个凭据，使用非root用户
+
+<img width="1193" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/e95ae597-e583-4827-b0ef-5843195605d5">
+
+> 之后，OCP会创建一个接管集群的任务（Take over primary OB cluster）
+
+<img width="1176" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/68b04798-4d48-4adb-a56d-987bca9180d5">
+
+> 如下所示，OCP已经结果之前部署的OB集群(单体)
+
+<img width="1328" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/74295005-1b6f-4990-ac18-2e841c216945">
+
 
