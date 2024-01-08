@@ -4,7 +4,7 @@
 
 | 用途 | OS | CPU | 内存 | 磁盘 | IP | 备注 |
 |--|--|--|--|--|--|--|
-| 中控机 | CentOS Linux release 7.9.2009 | 8 core | 15G | 400G 1VDA 机械 | 192.168.0.220 | 虚拟机 |
+| 中控机，部署OBD和OCP Express | CentOS Linux release 7.9.2009 | 8 core | 15G | 400G 1VDA 机械 | 192.168.0.220 | 虚拟机 |
 | observer | CentOS Linux release 7.9.2009 | 16 core | 25G | 400G 1VDA 机械 | 192.168.0.221 | 虚拟机 |
 | observer | CentOS Linux release 7.9.2009 | 16 core | 25G | 400G 1VDA 机械 | 192.168.0.223 | 虚拟机 |
 | observer | CentOS Linux release 7.9.2009 | 16 core | 25G | 400G 1VDA 机械 | 192.168.0.224 | 虚拟机 |
@@ -23,7 +23,7 @@
 
 ### 1、内存
 
-> observer节点是25G内存，预留2G给操作系统，剩余23G可分给OB
+> observer节点是25G内存，预留3G给操作系统，剩余22G可分给OB
 
 ### 2、磁盘
 
@@ -157,6 +157,7 @@ sudo sestatus
 
 > echo never > /sys/kernel/mm/redhat_transparent_hugepage/enabled
 
+### 8、配置安装Java8环境（中控机）
 
 # OBD白屏部署单机版OB-CE4.2.1
 
@@ -168,7 +169,7 @@ sudo sestatus
 
 | IP | 部署内容 |
 |--|--|
-| 192.168.0.220 | OBD |
+| 192.168.0.220 | OBD+OCP-Express |
 | 192.168.0.220 | OBProxy |
 | 192.168.0.221 | OB数据库 |
 
@@ -199,10 +200,12 @@ sudo sestatus
 
 <img width="1301" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/4062b5b3-6211-4a10-9ba2-e54e769168bc">
 
-<img width="1161" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/48b98b6f-e22d-47b3-aab8-806ce272b77e">
+<img width="1114" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/ce8c149c-3a6a-4176-8b09-7749fc85b0d0">
+
+<img width="1192" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/5af8a7fe-1cb8-421b-afad-9d30e7fddd72">
 
 > 安装成功，查询集群状态
-<img width="743" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/45a15bd2-189f-4dee-93ac-992bf51767bc">
+<img width="759" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/e55ba3c4-aa7c-4983-9b35-18e7ac02f7cf">
 
 
 ## 3、连接OBProxy、创建租户
@@ -294,6 +297,8 @@ obd test tpcc distributedob \
 
 > observer负载
 <img width="1440" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/0fe4ab9e-012b-4fd5-b159-fb09d3744d04">
+
+
 
 
 
