@@ -355,3 +355,14 @@ chown -R admin:admin /data
 
 <img width="1328" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/08899e73-5d6e-4d6f-90e2-7c377d68b168">
 
+> 目前遇到问题：使用admin用户安装完OCP后，启动成功，但是进入管理页面，无法查看服务器参数和数据等监控信息。这是因为 Pre check for create host 任务执行失败，这个任务失败的原因是admin用户执行clockdiff检查OCP-Server和数据库之间的时差时没有权限，只能通过sudo运行，但是OCP程序没有使用sudo调用clockdiff，导致失败。目前准备先跳过时差检查，官方准备在下一个版本修复这个问题
+
+<img width="1321" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/43217c69-40ab-4210-963d-bc5528408289">
+
+> 上面这个问题发生了 KylinOS V10 中，在CentOS 7.9中，虽然非root用户依然无法执行 clockdiff，但可以通过 sudo setcap cap_net_raw+ep /usr/sbin/clockdiff 命令，使admin用户可以不用sudo依然可以执行 clockdiff，从而解决这个问题
+
+> 安装成功
+
+<img width="1309" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/722b5382-7e7f-4f84-a098-2e15f2bc8321">
+
+
