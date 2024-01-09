@@ -469,4 +469,18 @@ chown -R admin:admin /data
 
 发现还缺少软件包，重复之前的操作，去官网下载软件包，并上传到OCP
 
+OCP成功创建集群扩容计划，等待扩容成功
 
+<img width="1411" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/99a65f6a-aa31-4cdf-8bb1-24c89cef7b00">
+
+扩容报错，“Cannot get disk usage of /home/admin/fvob/oceanbase/store, reason: failed to get disk usage: no such file or directory”
+
+<img width="1407" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/54067740-3965-46f9-8dae-5b268ca0a115">
+
+需要在扩容的2个节点上，创建好所有需要的目录（在 /home/admin/fvob/oceanbase 下）
+
+`mkdir -p /home/admin/fvob/oceanbase/store/{clog,slog,sstable}`
+
+跳过Make dir for ob子任务
+
+<img width="1235" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/2ee35677-6398-4b89-a807-31d8941d8063">
