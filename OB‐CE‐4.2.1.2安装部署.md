@@ -337,13 +337,23 @@ chown -R admin:admin /data
 
 ## 四、启动OBD WEB，白屏安装OCP
 
+### 1、浏览器进入安装页面
+
 <img width="1198" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/4c8f96ff-d83c-4abc-b4c1-ce839ec80ffc">
 
+### 2、选择安装OCP
+
 <img width="1189" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/f0314777-7391-4d8b-a148-736c8586f412">
+
+### 3、安装OCP的同时安装全新的Oceanbase数据库作为OCP的数据库
 
 <img width="1189" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/30456a2f-f677-4ccb-92e6-3598f09080d0">
 
 <img width="1167" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/caf1835d-4a8c-4409-9048-4c588d2846ac">
+
+### 4、OCP-Server和OCP的数据库不放在一起
+
+> 之前准备了2台虚拟机分别为192.166.0.87（以下简称87）和192.166.0.89（以下简称89）；在87上安装OCP-Server，在89上安装OCP依赖的数据库
 
 <img width="1036" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/7de03f41-f40b-4d0b-a78f-f1053216e821">
 
