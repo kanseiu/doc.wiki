@@ -441,12 +441,12 @@ chown -R admin:admin /data
 
 ## 三、扩容
 
-<img width="1330" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/a24b986a-d6f4-4f46-9526-531c14960273">
+<img width="1202" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/57e376d2-87d0-414c-911e-a91a4f016a1b">
 
-<img width="1328" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/2c4e6b13-5f0e-417a-9812-a74e28352502">
+<img width="1404" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/1b683832-cd10-4a99-ab0d-bda3685fef38">
 
-<img width="1329" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/8fa3456a-ea64-4471-8f84-b595cf79a45e">
+<img width="1411" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/d52cefe9-cd28-465e-bdc0-21ff574a1d71">
 
-<img width="1410" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/2ecb1d09-ccfe-4ac0-9096-e8c836f4b8f8">
+<img width="1411" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/93d5e525-f47d-4a59-a2e9-ffe477eeb1b6">
 
 
