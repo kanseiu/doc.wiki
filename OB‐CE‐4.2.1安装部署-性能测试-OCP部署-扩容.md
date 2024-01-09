@@ -170,7 +170,7 @@ sudo sestatus
 
 | IP | 部署内容 |
 |--|--|
-| 192.168.0.220 | OBD+OCP-Express |
+| 192.168.0.220 | OBD |
 | 192.168.0.220 | OBProxy |
 | 192.168.0.221 | OB数据库 |
 
@@ -197,11 +197,18 @@ sudo sestatus
 <img width="617" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/540d5117-05d8-42fe-a467-8e438d333e51">
 
 ### 3、访问白屏安装页面
+
 <img width="1304" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/73b4f36f-3885-4487-bae2-a66bff650ccb">
+
+> 选择 OceanBase 及配套工具
 
 <img width="1231" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/9c6e8ae4-931f-47e8-b364-0043609c1928">
 
+> 集群名称自定义，只安装OBProxy，OCP Express 和 OBAgent不安装，后续直接安装完整版OCP
+
 <img width="1074" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/fafe4157-c896-4566-98d5-1c31ffd06194">
+
+> OBServer节点按照预定的计划，使用221，OBProxy使用220，部署用户为之前创建的admin用户
 
 <img width="1001" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/c0371172-8016-4f04-a688-d8d75d2e0520">
 
@@ -214,13 +221,14 @@ sudo sestatus
 <img width="1027" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/651c8482-d32c-414c-b328-9a07b2e818f3">
 
 ### 4、安装成功，查询集群状态
+
 <img width="748" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/e256e070-101e-4e7b-8d50-47784c79a97d">
 
 ## 三、连接OBProxy、创建租户
 
 ### 1、 查询数据库版本
 
-<img width="426" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/7351c8fe-129a-4f06-a467-e889efe9a568">
+<img width="258" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/c3b1278d-756a-431a-bf58-8fab4715d4d4">
 
 ### 2、 查询集群资源
 
@@ -404,7 +412,7 @@ chown -R admin:admin /data
 
 <img width="1176" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/68b04798-4d48-4adb-a56d-987bca9180d5">
 
-## 五、如下所示，OCP已经结果之前部署的OB集群(单体)
+## 五、如下所示，OCP已经接管了之前部署的OB集群(单体)
 
 <img width="1328" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/74295005-1b6f-4990-ac18-2e841c216945">
 
