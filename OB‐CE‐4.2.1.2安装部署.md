@@ -494,3 +494,48 @@ chown -R admin:admin /data
 <img width="1235" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/2ee35677-6398-4b89-a807-31d8941d8063">
 
 > 扩容任务继续执行
+
+> 任务执行到 Run io calibration（IO校准任务）时，出现任务无法执行完毕、长时间重复查询的情况
+
+<img width="1257" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/22fb4cd2-589b-48da-a5e3-c630bb04d1ee">
+
+> 执行下面的查询，发现STATUS是FAILED状态
+
+```
+SELECT svr_ip, svr_port, storage_name, status, start_time, finish_time FROM GV$OB_IO_CALIBRATION_STATUS 
+WHERE svr_ip = '192.168.0.223' AND svr_port = 2882;
+
+SELECT svr_ip, svr_port, storage_name, status, start_time, finish_time FROM GV$OB_IO_CALIBRATION_STATUS 
+WHERE svr_ip = '192.168.0.224' AND svr_port = 2882;
+```
+
+> 在sys租户上，手动执行校准任务后，STATUS变为READY
+
+```
+ALTER SYSTEM RUN JOB "io_calibration" SERVER = '192.168.0.223:2882';
+
+ALTER SYSTEM RUN JOB "io_calibration" SERVER = '192.168.0.224:2882';
+```
+
+> 重试 Run io calibration，执行成功
+
+<img width="1407" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/4a85bf44-ad3b-4064-af82-3cfb8553b414">
+
+> Add OB zone 任务执行成功后，业务租户的 Batch add tenant replica 任务执行失败
+
+<img width="1237" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/b8c9cc7c-f5f0-4ebf-bc0a-a72ee358d00c">
+
+> 提示资源不足
+
+<img width="1411" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/53d38dd2-0917-4144-9deb-18182a3f696a">
+
+> 查询 GV$OB_SERVERS 视图，发现 zone1 的 memory_limit 是 23G(之前手动部署OB的时候填写的值)，而 zone2 和 zone3 的 memory_limit 都是20G
+
+> 在OCP云平台中，进入集群管理页面，点击待扩容集群，进入集群参数管理页面，修改 memory_limit 参数的值为23G，生效范围是集群
+
+<img width="1411" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/616d7dcd-e541-471e-8104-75c4aa462ce0">
+
+> 重新 GV$OB_SERVERS 视图，几个 zone 的 memory_limit 都是 23G 了，重试任务
+
+<img width="1413" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/c47eba76-c9a4-4d9a-9ba2-fabd98028f65">
+
