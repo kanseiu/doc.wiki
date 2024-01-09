@@ -535,7 +535,19 @@ ALTER SYSTEM RUN JOB "io_calibration" SERVER = '192.168.0.224:2882';
 
 <img width="1411" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/616d7dcd-e541-471e-8104-75c4aa462ce0">
 
-> 重新 GV$OB_SERVERS 视图，几个 zone 的 memory_limit 都是 23G 了，重试任务
+> 重新查询 GV$OB_SERVERS 视图，几个 zone 的 memory_limit 都是 23G 了，重试任务
 
 <img width="1413" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/c47eba76-c9a4-4d9a-9ba2-fabd98028f65">
+
+> Batch create resource pool 执行通过
+
+<img width="1410" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/301f0bcc-19fb-41f0-ba75-e6aa70702eda">
+
+> 集群扩容成功
+
+<img width="1409" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/383e998d-e8b7-4b1f-a6dd-f321f8bfd347">
+
+<img width="1406" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/5a43f108-88b4-4854-807a-7aa91aa41293">
+
+
 
