@@ -359,11 +359,17 @@ chown -R admin:admin /data
 
 <img width="1085" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/5651b265-3ae2-4406-b32e-c0f6df1d4009">
 
+> 注意下面的ocp.site.url设置，这是OCP的管理页面的地址
+
 <img width="1105" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/3dd264f4-4585-4228-98f5-d9092bf148af">
 
 <img width="1092" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/b2e04525-360e-4287-8183-41cd3eadb2aa">
 
+> 安装成功
+
 <img width="1084" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/8b8b3aa1-98e2-4fba-b31e-f451db3c0626">
+
+### 5、登录OCP管理页面
 
 <img width="1328" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/08899e73-5d6e-4d6f-90e2-7c377d68b168">
 
@@ -373,7 +379,7 @@ chown -R admin:admin /data
 
 > 上面这个问题发生了 KylinOS V10 中，在CentOS 7.9中，虽然非root用户依然无法执行 clockdiff，但可以通过 sudo setcap cap_net_raw+ep /usr/sbin/clockdiff 命令，使admin用户可以不用sudo依然可以执行 clockdiff，从而解决这个问题
 
-> 安装成功
+> 初始化成功
 
 <img width="1309" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/722b5382-7e7f-4f84-a098-2e15f2bc8321">
 
@@ -385,19 +391,19 @@ chown -R admin:admin /data
 
 <img width="1241" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/b1f11897-ac6d-4926-88a9-19450b3084a0">
 
-> 新建机型，按照要求输入
+## 二、新建机型，按照要求输入
 
 <img width="1134" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/d4dc3de9-bdf1-4665-9221-d5075bde6549">
 
-> 选择凭据中，新增一个凭据，使用非root用户
+## 三、选择凭据中，新增一个凭据，使用非root用户
 
 <img width="1193" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/e95ae597-e583-4827-b0ef-5843195605d5">
 
-> 之后，OCP会创建一个接管集群的任务（Take over primary OB cluster）
+## 四、之后，OCP会创建一个接管集群的任务（Take over primary OB cluster）
 
 <img width="1176" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/68b04798-4d48-4adb-a56d-987bca9180d5">
 
-> 如下所示，OCP已经结果之前部署的OB集群(单体)
+## 五、如下所示，OCP已经结果之前部署的OB集群(单体)
 
 <img width="1328" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/74295005-1b6f-4990-ac18-2e841c216945">
 
@@ -409,27 +415,27 @@ chown -R admin:admin /data
 
 ## 二、添加主机
 
-> 之前我们已经在220上部署了单节点的OB数据库，现在需要使用OCP将其扩容成3节点的OB集群，另外两个节点已经配置好（223和224），现在需要加入到OCP的主机管理中
+### 1、之前我们已经在220上部署了单节点的OB数据库，现在需要使用OCP将其扩容成3节点的OB集群，另外两个节点已经配置好（223和224），现在需要加入到OCP的主机管理中
 
 <img width="1403" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/754b8843-1c83-4291-beb1-dce0cb6e12cb">
 
 <img width="1397" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/ee41d0a7-73c8-473a-8d2e-0e7c1d4d9a3e">
 
-> OCP会为新添加的主机创建一个添加任务（主要是检查时间差和安装OCP Agent），等待执行完毕
+### 2、OCP会为新添加的主机创建一个添加任务（主要是检查时间差和安装OCP Agent），等待执行完毕
 
 <img width="1394" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/6b028d0d-65b8-4d45-8d71-f41837a77464">
 
-> OCP会检查新添加主机的一些重要配置，不满足需求时会提示
+### 3、OCP会检查新添加主机的一些重要配置，不满足需求时会提示
 
 <img width="1403" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/2f762083-1bf0-428c-8a3b-d64a6029327a">
 
 <img width="478" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/a81fc8b9-c896-4900-ab2d-0bf817bc9fdc">
 
-> 此时可以选择自动修复
+### 4、此时可以选择自动修复
 
 <img width="791" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/038d2853-f3be-4b31-8eec-5d5e565347e0">
 
-> 全部修复完成后，就可以作为待扩容节点加入到集群了
+### 5、全部修复完成后，就可以作为待扩容节点加入到集群了
 
 <img width="1384" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/8ab1bb39-c5af-4c74-828d-b1fc78c8630c">
 
