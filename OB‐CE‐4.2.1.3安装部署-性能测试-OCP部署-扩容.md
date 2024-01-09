@@ -157,7 +157,7 @@ sudo sestatus
 
 ### 7、手动关闭透明大页
 
-> echo never > /sys/kernel/mm/redhat_transparent_hugepage/enabled
+`echo never > /sys/kernel/mm/redhat_transparent_hugepage/enabled`
 
 # OBD白屏部署单机版OB-CE4.2.1
 
