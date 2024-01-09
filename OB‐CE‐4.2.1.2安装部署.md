@@ -449,4 +449,24 @@ chown -R admin:admin /data
 
 <img width="1411" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/93d5e525-f47d-4a59-a2e9-ffe477eeb1b6">
 
+扩容时发现缺少软件包oceanbase-ce-libs-4.2.1.3-103000032023122818.el7.x86_64.rpm
+
+<img width="1414" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/f60aa098-15c5-48df-b523-22380b2f0e29">
+
+去官网下载缺少的软件包
+
+<img width="1336" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/b509e9a2-2249-4608-a91e-c7130de7460b">
+
+上传缺少的软件包
+
+<img width="1415" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/6323f9e4-75bd-43ed-aeea-9cd939556a76">
+
+<img width="1410" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/cc6fc3ea-0d16-48e1-8820-1c1eb734e3ff">
+
+重新扩容集群
+
+<img width="1407" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/fee40d3e-b661-4a5a-a657-43e6f536e226">
+
+发现还缺少软件包，重复之前的操作，去官网下载软件包，并上传到OCP
+
 
