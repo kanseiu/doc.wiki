@@ -4,11 +4,11 @@
 
 | 用途 | OS | CPU(core) | 内存(GB) | 磁盘(GB) | IP | 备注 |
 |--|--|--|--|--|--|--|
-| 中控机，部署OBD | CentOS Linux release 7.9.2009 | 8 | 15G | 400 | 192.168.0.220 | 虚拟机 |
-| observer | CentOS Linux release 7.9.2009 | 16 | 25G | 400 | 192.168.0.221 | 虚拟机 |
-| observer | CentOS Linux release 7.9.2009 | 16 | 25G | 400 | 192.168.0.223 | 虚拟机 |
-| observer | CentOS Linux release 7.9.2009 | 16 | 25G | 400 | 192.168.0.224 | 虚拟机 |
-| backup | CentOS Linux release 7.9.2009 | 4 | 8G | 400 | 192.168.0.222 | 虚拟机 |
+| 中控机，部署OBD | CentOS Linux release 7.9.2009 | 8 | 15 | 400 | 192.168.0.220 | 虚拟机 |
+| observer | CentOS Linux release 7.9.2009 | 16 | 25 | 400 | 192.168.0.221 | 虚拟机 |
+| observer | CentOS Linux release 7.9.2009 | 16 | 25 | 400 | 192.168.0.223 | 虚拟机 |
+| observer | CentOS Linux release 7.9.2009 | 16 | 25 | 400 | 192.168.0.224 | 虚拟机 |
+| backup | CentOS Linux release 7.9.2009 | 4 | 8 | 400 | 192.168.0.222 | 虚拟机 |
 | OCP-Server | Kylin Linux Advanced Server release V10 (Lance) | 6 | 30 | 400 | 192.166.0.87 | 虚拟机 |
 | MetaDB + MonitorDB | Kylin Linux Advanced Server release V10 (Lance) | 16 | 30 | 400 | 192.166.0.89 | 虚拟机 |
 
