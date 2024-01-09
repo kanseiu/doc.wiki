@@ -19,7 +19,8 @@
 > https://www.oceanbase.com/softwarecenter
 
 > 根据自己的操作系统按需下载
-<img width="1300" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/c64dc889-563b-472e-b423-c7b757b9427a">
+
+<img width="1333" alt="image" src="https://github.com/kanseiu/doc/assets/26081934/9fab4ff8-e786-474b-b70d-ec963e25e5d9">
 
 ## 三、资源规划
 
